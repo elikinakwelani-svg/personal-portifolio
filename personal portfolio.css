@@ -1,0 +1,376 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #011509;
+    font-family: 'Arial', sans-serif;
+    color: #ffffff;
+}
+
+/* the background of where the about me links are */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    background-color: #01220e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+}
+
+/* the title besides the about me links*/
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #24df07;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+/*the about me, home links*/
+.nav-links a {
+    color: #24df07;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #10f708;
+}
+
+/* get started button */
+.cta-button {
+    background-color: #511305;
+    color: #ffffff;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #1ceeee;
+}
+
+/* Main layout: side-by-side */
+.hero-section {
+    position: relative;
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Left side: center vertically */
+.hero-left {
+    flex: 1;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Vertically center content */
+    align-items: flex-start;
+    /* Keep content aligned left */
+    padding-left: 8%;
+    padding-right: 5%;
+    color: white;
+}
+
+
+/* Right side video */
+.hero-right {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Full-size responsive video */
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Fading effect on left edge of video */
+.video-fade-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(to right, #000 0%, transparent 100%);
+    pointer-events: none;
+}
+
+/* the text in the intro*/
+.bitcount-prop-single {
+    font-family: "Bitcount Prop Single", system-ui;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+    font-variation-settings:
+        "slnt" 0,
+        "CRSV" 0.5,
+        "ELSH" 0,
+        "ELXP" 0;
+}
+
+.courgette-regular-text {
+    font-family: "Courgette", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* animations to the intro */
+
+/* Keyframes for slide and fade */
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apply animation to each element */
+.hero-left h1,
+.hero-left h2,
+.hero-left p,
+.hero-left button {
+    opacity: 0;
+    /* default invisible */
+    animation: slideFadeIn 1s ease-out forwards;
+}
+
+/* Add slight delays for a staggered effect */
+.hero-left h1 {
+    animation-delay: 0.3s;
+}
+
+.hero-left h2 {
+    animation-delay: 0.6s;
+}
+
+.hero-left p {
+    animation-delay: 0.9s;
+}
+
+.hero-left button {
+    animation-delay: 1.2s;
+}
+
+/* about me section */
+/* About Me container */
+.about-me {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #011509;
+    color: white;
+    padding: 4rem 2rem;
+    min-height: 100vh;
+    flex-wrap: nowrap;
+}
+
+/* Left photo */
+.about-photo {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.about-photo img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* Fade on right edge of photo */
+.photo-fade-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(to left, #011509, transparent);
+}
+
+/* Right text */
+.about-text {
+    width: 50%;
+    padding: 2rem;
+
+    /* Animation starting state */
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeUp 1.5s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+/* Animation keyframes */
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.about-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+/* Fonts */
+.aboutme {
+    font-family: "Courgette", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.newsreader {
+    font-family: "Newsreader", serif;
+    font-optical-sizing: auto;
+    font-weight: 400; /* was "weight", changed to valid value */
+    font-style: normal;
+}
+
+/* projects section*/
+.projects {
+  text-align: center;
+  background: #011509;
+  color: white;
+  padding: 4rem 2rem;
+}
+
+.projects h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-family: "Courgette", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Grid for projects */
+.projects-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Each project card */
+.project-card {
+  flex: 1 1 30%;   /* each takes about 30% width */
+  max-width: 300px;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+}
+
+/* Project image */
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Info below image */
+.project-info {
+  padding: 1rem;
+  background: #022a14;
+}
+
+.coming-soon {
+  font-size: 0.9rem;
+  color: #5be306;
+  margin: 0;
+}
+
+.project-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  font-family: "Courgette", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* skills sections*/
+.skills-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 2rem;
+  min-height: 100vh;
+  background-color: #011509; /* match your theme */
+  color: white;
+}
+
+.skills-video {
+  width: 50%;
+}
+
+.skills-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px; /* optional, adds rounded corners */
+}
+
+.skills-list {
+  width: 50%;
+  padding: 2rem;
+}
+
+.skills-list h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-family: "Courgette", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.skills-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.skills-list li {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  position: relative;
+  padding-left: 20px;
+  font-family: "Newsreader", serif;
+    font-optical-sizing: auto;
+    font-weight: 400; /* was "weight", changed to valid value */
+    font-style: normal;
+}
+
+.skills-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #00ff88; /* accent color */
+}
